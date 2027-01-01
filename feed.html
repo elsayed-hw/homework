@@ -26,6 +26,7 @@
   var grade=q.get('grade');
   var comment=q.get('comment');
   var annRaw=q.get('annotations');
+  var all=q.get('all')||q.get('list')||q.get('everything');
 
   function rpc(name,body){
     return fetch(SUPA+'/rest/v1/rpc/'+name,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})})
@@ -58,6 +59,9 @@
         }catch(e){ out={error:'rpc_failed',detail:String(e.message||e)}; }
       }
     }
+  }else if(all){
+    try{ out=await rpc('hw_feed_all',{p_feed:feed}); }
+    catch(e){ out={error:'rpc_failed',detail:String(e.message||e)}; }
   }else{
     try{ out=await rpc('hw_feed',{p_feed:feed}); }
     catch(e){ out={error:'rpc_failed',detail:String(e.message||e)}; }
@@ -65,6 +69,7 @@
 
   out.how_to_use={
     list_pending:'?feed=SECRET',
+    list_all_submissions:'?feed=SECRET&all=1  (every submission, newest first: student, class, label, grade/max_mark, status, code, time)',
     save_grade:'?feed=SECRET&code=CODE&grade=8.5&comment=<urlencoded text>&annotations=<urlencoded json>',
     annotations:'{"0":[{"t":"ok","x":0.42,"y":0.61,"s":0.08},{"t":"no","x":0.30,"y":0.20}],"1":[...]}. Keys are photo indexes as strings. x and y are fractions of image width and height (0..1) so a mark lands on the answer itself. t is ok (tick), no (cross), s (freehand stroke, needs p:[[x,y],...]) or t (text label, needs s:"text"). s is the mark size as a fraction of the shorter image side (default 0.075).'
   };
