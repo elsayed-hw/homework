@@ -49,7 +49,12 @@
   .row input{flex:1}
   .row button{padding:14px 16px;border:0;border-radius:13px;background:#5a6b8c;color:#fff;font-size:16px;font-weight:700;white-space:nowrap}
   .foot{text-align:center;color:var(--muted);font-size:13px;margin:18px 0 0}
-#nl-badge-frame,.netlify-badge,iframe[src*="netlify"]{display:none!important;visibility:hidden!important;height:0!important;width:0!important}
+.tips{background:#f7f9ff;border:1px solid #e2e9f7;border-radius:14px;padding:12px 14px;margin-top:16px}
+  .tips-h{font-size:14px;font-weight:700;color:#5a6b8c;margin-bottom:4px}
+  .tips ul{margin:0;padding:0;list-style:none}
+  .tips li{font-size:14px;color:#55617b;line-height:1.85;position:relative;padding-right:14px}
+  .tips li::before{content:"•";position:absolute;right:0;color:#9aa8c4}
+  #nl-badge-frame,.netlify-badge,iframe[src*="netlify"]{display:none!important;visibility:hidden!important;height:0!important;width:0!important}
 </style>
 </head>
 <body>
@@ -70,6 +75,16 @@
     </label>
     <p class="hint" id="counter" style="margin:10px 0 0;text-align:center">لغاية 10 صور، وصفحات الواجب كلها مرة واحدة.</p>
     <div id="thumbs"></div>
+    <div class="tips">
+      <div class="tips-h">قبل ما تبعت</div>
+      <ul>
+        <li>ابدأ كل جملة بحرف كبير (Capital).</li>
+        <li>اقفل كل جملة بنقطة.</li>
+        <li>ممنوع الشطب: لو غلطت سيبها زي ما هي.</li>
+        <li>أفكار مختلفة، مش نفس الفكرة معادة.</li>
+        <li>استخدم الزمن المناسب.</li>
+      </ul>
+    </div>
     <button class="primary" id="send" disabled>إرسال الواجب</button>
     <p class="status" id="status"></p>
   </section>
