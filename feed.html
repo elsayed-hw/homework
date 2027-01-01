@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Homework grading feed</title>
+<style>
+  body{margin:0;background:#fff;color:#111;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+  h1{font-size:15px;margin:10px 12px 4px}
+  #out{white-space:pre-wrap;word-break:break-word;padding:8px 12px 24px;margin:0}
+</style>
+</head>
+<body>
+<h1>Homework grading feed</h1>
+<div id="out">loading...</div>
+<script>
+(function(){
+  var SUPA='https://nynzacuslqrroudjngqn.supabase.co';
+  var KEY='sb_publishable_jUzrAWUMNi9c-z8M-ZxtQA_4iTcTh1D';
+  var FEED='4c91e4331658d17af7a36f2aa3f227af0079bc1120eaf408';
+  var out={};
+  var q=new URLSearchParams(location.search);
+  var feed=q.get('feed')||'';
+  var code=q.get('code')||q.get('c')||'';
+  var grade=q.get('grade');
+  var comment=q.get('comment');
+  var annRaw=q.get('annotations');
+  var topicsRaw=q.get('topics');
+  var all=q.get('all')||q.get('list')||q.get('everything');
+
+  function rpc(name,body){
+    return fetch(SUPA+'/rest/v1/rpc/'+name,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})})
+      .then(function(r){return r.text().then(function(t){ if(!r.ok) throw new Error((t||('HTTP '+r.status)).slice(0,400)); return t?JSON.parse(t):null; });});
+  }
+  function show(o){
+    document.getElementById('out').textContent=JSON.stringify(o,null,1);
+    document.title='hwfeed '+(o&&o.ok?'ok':'error');
+  }
+
+  async function run(){
+  if(!feed){
+    out={error:'missing_feed_token',hint:'open this page with ?feed=<secret>'};
+  }else if(feed!==FEED){
+    out={error:'forbidden'};
+  }else if(code){
+    var ann=null;
+    if(annRaw){ try{ ann=JSON.parse(annRaw); }catch(e){ out={error:'bad_annotations_json','detail':String(e.message||e)}; } }
+    var topics=null;
+    if(topicsRaw){ try{ topics=JSON.parse(topicsRaw); }catch(e){ out={error:'bad_topics_json','detail':String(e.message||e)}; } }
+    if(!out.error){
+      if(grade!==null && grade!=='' && isNaN(Number(grade))){ out={error:'bad_grade'}; }
+      else{
+        try{
+          out=await rpc('hw_feed_save',{
+            p_feed:feed,
+            p_code:code,
+            p_grade:(grade===null||grade==='')?null:Number(grade),
+            p_comment:(comment===null?'':comment),
+            p_annotations:ann,
+            p_topics:topics
+          });
+        }catch(e){ out={error:'rpc_failed',detail:String(e.message||e)}; }
+      }
+    }
+  }else if(all){
+    try{ out=await rpc('hw_feed_all',{p_feed:feed}); }
+    catch(e){ out={error:'rpc_failed',detail:String(e.message||e)}; }
+  }else{
+    try{ out=await rpc('hw_feed',{p_feed:feed}); }
+    catch(e){ out={error:'rpc_failed',detail:String(e.message||e)}; }
+  }
+
+  out.how_to_use={
+    list_pending:'?feed=SECRET',
+    list_all_submissions:'?feed=SECRET&all=1  (every submission, newest first: student, class, label, grade/max_mark, status, code, time)',
+    save_grade_one_topic:'?feed=SECRET&code=CODE&grade=8.5&comment=<urlencoded text>&annotations=<urlencoded json>',
+    save_topics:'?feed=SECRET&code=CODE&topics=<urlencoded json array>   (one grade and one comment per topic; use this instead of grade/comment/annotations)',
+    topics_shape:'[{"t":"البراجراف الأول","g":7.5,"c":"تعليق على الموضوع ده","a":{"0":[{"t":"ok","x":0.4,"y":0.6,"s":0.08}]}},{"t":"البراجراف الثاني","g":6,"c":"...","a":{"1":[...]}}]. t = short Arabic title, g = grade out of max_mark (null if you did not grade it), c = that topic comment, a = that topic marks keyed by photo index. Each topic has its own marks; a photo can appear in more than one topic.',
+    rest_direct:'POST /rest/v1/rpc/hw_feed_save with body {"p_feed":"SECRET","p_code":"CODE","p_topics":[ ... ]} - same as above without url-encoding.',
+    annotations:'{"0":[{"t":"ok","x":0.42,"y":0.61,"s":0.08},{"t":"no","x":0.30,"y":0.20}],"1":[...]}. Keys are photo indexes as strings. x and y are fractions of image width and height (0..1) so a mark lands on the answer itself. t is ok (tick), no (cross), s (freehand stroke, needs p:[[x,y],...]) or t (text label, needs s:"text"). s is the mark size as a fraction of the shorter image side (default 0.075).'
+  };
+  show(out);
+  }
+  run().catch(function(e){ show({error:'failed',detail:String(e&&e.message||e)}); });
+})();
+</script>
+</body>
+</html>
