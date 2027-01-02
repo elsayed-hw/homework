@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>امتحان الكلمات واللغة - Mr. El Sayed El Labban</title>
+<style>
+  :root{--bg:#F7F3FC;--card:#fff;--ink:#22102F;--muted:#6B5B7B;--brand:#3D105E;--mid:#5B2382;--ok:#0f7a52;--warn:#b3261e;--line:#E4D9F0;--gold:#C9A227}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;font-size:17px;line-height:1.6}
+  header{background:linear-gradient(135deg,#3D105E,#7B3FA8);color:#fff;padding:16px 18px 18px;text-align:center}
+  header .nm{font-size:18px;font-weight:800;direction:ltr}
+  header .hsub{font-size:15px;opacity:.95;margin-top:2px}
+  main{max-width:760px;margin:0 auto;padding:14px 12px 90px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:13px;box-shadow:0 1px 3px rgba(40,20,70,.06)}
+  h2{margin:0 0 6px;font-size:19px}
+  .muted{color:var(--muted);font-size:14px}
+  .rules{margin:10px 0 0;padding:0 18px 0 0}
+  .rules li{font-size:15px;margin-bottom:7px;line-height:1.6}
+  .rules b{color:var(--brand)}
+  label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
+  input[type=text],select{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;font-size:17px;background:#FCFAFE;font-family:inherit;color:var(--ink)}
+  button{border:0;border-radius:13px;padding:14px 16px;font-size:17px;font-weight:800;font-family:inherit;cursor:pointer}
+  .primary{background:var(--brand);color:#fff;width:100%;margin-top:14px}
+  .primary:disabled{background:#C3AEDB}
+  .ghost{background:#F2ECFA;color:var(--ink);border:1px solid var(--line);width:100%;margin-top:10px;font-weight:700}
+  .status{font-size:14px;margin:10px 0 0;min-height:20px;text-align:center}
+  .err{color:var(--warn)}.good{color:var(--ok)}
+  #bar{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line);padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800;font-size:15px;box-shadow:0 2px 8px rgba(40,20,70,.06)}
+  #timer{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:20px;font-weight:800;background:#F1EAFB;color:var(--brand);padding:4px 12px;border-radius:10px;direction:ltr}
+  #timer.low{background:#fdeceb;color:var(--warn)}
+  .prog{height:7px;background:#EADCF6;border-radius:99px;margin:10px 0 0;overflow:hidden}
+  .prog i{display:block;height:100%;background:linear-gradient(90deg,#3D105E,#7B3FA8);width:0;transition:width .25s}
+  .seclabel{margin:16px 0 0;background:#EEE5FA;color:var(--mid);border-radius:10px;padding:9px 12px;font-size:14px;font-weight:800;line-height:1.45;direction:ltr;text-align:left}
+  .q{position:relative;margin-top:10px;border:1px solid var(--line);border-radius:14px;padding:13px;background:#FCFAFE;overflow:hidden}
+  .q .n{position:relative;z-index:2;font-weight:800;color:var(--brand);font-size:14px;direction:ltr;text-align:left}
+  .q .prompt{position:relative;z-index:2;font-size:17px;line-height:1.65;white-space:pre-wrap;direction:ltr;text-align:left;margin-top:4px}
+  .opts{position:relative;z-index:2;margin-top:10px;display:grid;gap:8px;direction:ltr;text-align:left}
+  .opt{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);background:#fff;border-radius:12px;padding:11px;font-size:16px;font-weight:600;color:var(--ink);text-align:left;cursor:pointer}
+  .opt .k{width:26px;height:26px;flex:0 0 auto;border-radius:50%;background:#F1EAFB;color:var(--brand);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+  .opt.sel{border-color:var(--brand);background:#F3ECFC}
+  .opt.sel .k{background:var(--brand);color:#fff}
+  .opt.locked{cursor:default}
+  .paperwm{position:fixed;inset:-80px;z-index:40;pointer-events:none;display:flex;flex-wrap:wrap;gap:26px 40px;align-content:center;justify-content:center;transform:rotate(-24deg);opacity:.07;font-weight:800;font-size:15px;color:#3D105E;line-height:1.15;letter-spacing:.3px}
+  .paperwm span{white-space:nowrap}
+  .stars{font-size:34px;letter-spacing:4px;text-align:center;margin:6px 0 0}
+  .bigscore{text-align:center;font-size:44px;font-weight:800;color:var(--brand);line-height:1.1;margin:8px 0 0}
+  .bigscore small{font-size:17px;color:var(--muted);font-weight:700}
+  .hello{text-align:center;font-size:19px;font-weight:800;margin:12px 0 0}
+  .msg{text-align:center;font-size:15px;margin:8px 0 0}
+  .codebox{font-family:ui-monospace,Menlo,Consolas,monospace;background:#F1EAFB;border:2px dashed #C9B2E2;border-radius:12px;padding:12px;word-break:break-all;font-size:19px;direction:ltr;text-align:center;font-weight:800;letter-spacing:1px;margin:10px 0 0}
+  .rows{margin-top:12px;border-top:1px solid var(--line)}
+  .rows div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .foot{text-align:center;color:var(--muted);font-size:13px;margin:18px 0 0}
+  .row2{display:flex;gap:8px}
+  .row2 input{flex:1}
+  .row2 button{white-space:nowrap;padding:13px 14px;background:#5B2382;color:#fff}
+  .pending{background:#fff8e6;border:1px solid #f0dfae;color:#8a4b00;border-radius:12px;padding:11px 12px;font-size:14px;margin-top:12px;text-align:center;font-weight:700}
+#nl-badge-frame,.netlify-badge,iframe[src*="netlify"]{display:none!important;visibility:hidden!important;height:0!important;width:0!important}
+@media print{body{display:none!important}html{background:#fff}}
+  .reqline{margin:14px 0 0;padding:9px 12px;border-radius:10px;background:#EEE5FA;color:#3D105E;font-size:14px;font-weight:800;line-height:1.55}
+</style>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#3D105E">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+</head>
+<body>
+<header>
+  <div class="nm">Mr. El Sayed El Labban</div>
+  <div class="hsub">امتحان الكلمات واللغة — إلكتروني</div>
+</header>
+<div class="paperwm" id="paperwm" aria-hidden="true" hidden></div>
+<main>
+
+<section id="introCard" class="card">
+  <h2 id="examTitle">Preparatory Three — Vocabulary & Language Test</h2>
+  <p class="muted" id="examSub">Units 1-6 · Past Perfect & Past Perfect Continuous</p>
+  <p class="muted" id="examMeta">٤٠ درجة · ٤٠ سؤال · ٣٠ ثانية لكل سؤال</p>
+  <h2 style="margin-top:14px;font-size:17px">تعليمات الامتحان — اقرأها قبل ما تبدأ</h2>
+  <ul class="rules">
+    <li>الامتحان <b>٤٠ درجة</b> على <b>٤٠ سؤال اختياري</b>: ٢٥ كلمة و١٥ لغة.</li>
+    <li><b>سؤال واحد على الشاشة</b>، ولكل سؤال <b>٣٠ ثانية</b>، ولما الوقت يخلص بيتنقل اللي بعده لوحده.</li>
+    <li>الوقت بيكمل لو خرجت من الصفحة، والامتحان بيتسلّم لوحده بعد آخر سؤال.</li>
+    <li><b>أول محاولة هي اللي بتتحسب.</b> أي محاولة بعدها للتدريب بس، وعدد محاولاتك بيظهر في النتيجة.</li>
+    <li>الاختيار <b>بيتقفل</b> بعد ما تختاره أو بعد ما الوقت يخلص، ومفيش رجوع.</li>
+    <li>الدرجة بتظهر بعد التسليم، و<b>اعتماد المدرس</b> بيتم بعدها.</li>
+    <li>الاختيارات <b>مختلفة من طالب لطالب</b>.</li>
+  </ul>
+  <p class="reqline">اكتب اسمك بالكامل ثلاثي: الاسم واسم الأب واسم الجد — والصف ورقم موبايل ١١ رقم مطلوبين كمان.<br>الامتحان سؤال واحد في المرة، ولكل سؤال ٣٠ ثانية، وبيتنقل لوحده لما الوقت يخلص.</p>
+  <label for="name">اسمك الثلاثي</label>
+  <input type="text" id="name" autocomplete="name" placeholder="مثال: أحمد محمد علي">
+  <label for="klass">الصف</label>
+  <input type="text" id="klass" placeholder="مثال: الصف الثالث الإعدادي">
+  <label for="phone">رقم الموبايل</label>
+  <input type="text" id="phone" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr" maxlength="16">
+  <button class="primary" id="startBtn">ابدأ الامتحان</button>
+  <p class="status" id="introMsg"></p>
+  <div style="margin-top:18px;border-top:1px solid var(--line);padding-top:12px">
+    <label for="findCode" style="margin-top:0">عندك كود محاولة؟ اكتبه تشوف نتيجتك:</label>
+    <div class="row2">
+      <input type="text" id="findCode" placeholder="EX-XXXXXXXXXX" dir="ltr" autocapitalize="characters">
+      <button id="findBtn">اعرض</button>
+    </div>
+    <div id="findOut"></div>
+  </div>
+</section>
+
+<section id="examCard" hidden>
+  <div id="bar">
+    <div id="qcount">سؤال 1 من 40</div>
+    <div id="timer">00:30</div>
+  </div>
+  <div class="prog"><i id="progFill"></i></div>
+  <div class="seclabel" id="seclabel"></div>
+  <div class="q" id="qbox" style="margin-top:12px">
+    <div class="n" id="qnum">1.</div>
+    <div class="prompt" id="prompt"></div>
+    <div class="opts" id="opts"></div>
+  </div>
+  <p class="status" id="examMsg"></p>
+  <p class="muted" style="text-align:center;font-size:13px">كل خروج من الصفحة بيتسجل باسمك.</p>
+</section>
+
+<section id="resCard" class="card" hidden>
+  <div class="hello" id="resHello"></div>
+  <div class="stars" id="resStars"></div>
+  <div class="bigscore"><span id="resScore">0</span> <small>من <span id="resTotal">40</span></small></div>
+  <p class="msg" id="resMsg"></p>
+  <div class="rows">
+    <div><span>الاسم</span><b id="resName"></b></div>
+    <div><span>الصف</span><b id="resClass"></b></div>
+    <div><span>المحاولة</span><b id="resAttempt"></b></div>
+    <div><span>الأسئلة المختارة</span><b id="resObj"></b></div>
+    <div><span>مرات الخروج من الصفحة</span><b id="resLeave"></b></div>
+  </div>
+  <div class="pending" id="resPending">الدرجة دي مستنية اعتماد المدرس.</div>
+  <p class="muted" style="margin-top:12px">احتفظ بالكود ده — بيه تشوف درجتك في أي وقت:</p>
+  <div class="codebox" id="resCode"></div>
+</section>
+
+<p class="foot">Mr. El Sayed El Labban · 01061415361</p>
+</main>
+<script>
+const SUPA='https://nynzacuslqrroudjngqn.supabase.co';
+const KEY='sb_publishable_jUzrAWUMNi9c-z8M-ZxtQA_4iTcTh1D';
+const H={apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'};
+const $=id=>document.getElementById(id);
+const LSK='hw_paper40_last_v1';
+const QSECS=30;
+let EXAM=null, CODE='', NAME='', KLASS='', ATTEMPT=1, qs=[], idx=0, answers={}, finished=false, locked=false, tick=null, lastLeave=0, leaveCount=0, deadline=0;
+
+function arDigits(v){
+  return String(v||'').replace(/[\u0660-\u0669]/g,d=>String(d.charCodeAt(0)-0x0660))
+                        .replace(/[\u06F0-\u06F9]/g,d=>String(d.charCodeAt(0)-0x06F0));
+}
+function normPhone(v){
+  let d=arDigits(v).replace(/[^0-9]/g,'');
+  if(d.startsWith('0020')) d=d.slice(2);
+  if(d.startsWith('20')&&d.length===12) d='0'+d.slice(2);
+  if(d.length===10&&d[0]==='1') d='0'+d;
+  return /^01[0125][0-9]{8}$/.test(d)?d:'';
+}
+function nameParts(v){ return String(v||'').replace(/\u0640/g,'').trim().split(/\s+/).filter(Boolean); }
+function lettersCount(w){ return (w.match(/[A-Za-z\u0600-\u06FF]/g)||[]).length; }
+function nameOk(v){ const p=nameParts(v); return p.length>=3 && p.every(w=>lettersCount(w)>=2); }
+
+function rpc(name,body){
+  return fetch(SUPA+'/rest/v1/rpc/'+name,{method:'POST',headers:H,body:JSON.stringify(body||{})})
+    .then(async r=>{const t=await r.text(); if(!r.ok) throw new Error(t||('HTTP '+r.status)); return t?JSON.parse(t):null;});
+}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function firstWord(n){return String(n||'').trim().split(/\s+/)[0]||'';}
+function two(n){return String(n).padStart(2,'0');}
+function fmt(sec){sec=Math.max(0,Math.round(sec));return two(Math.floor(sec/60))+':'+two(sec%60);}
+
+['contextmenu','copy','cut','dragstart','selectstart'].forEach(ev=>{
+  document.addEventListener(ev,e=>{e.preventDefault();return false;},{passive:false});
+});
+document.addEventListener('keydown',e=>{
+  const k=(e.key||'').toLowerCase();
+  if((e.ctrlKey||e.metaKey)&&['c','x','s','p','u','a'].includes(k)){e.preventDefault();return false;}
+  if(k==='f12'){e.preventDefault();return false;}
+},{passive:false});
+window.addEventListener('beforeprint',()=>{document.body.style.visibility='hidden';});
+window.addEventListener('afterprint',()=>{document.body.style.visibility='';});
+
+function logLeave(kind){
+  if(!CODE||finished) return;
+  const now=Date.now(); if(now-lastLeave<2500) return; lastLeave=now; leaveCount++;
+  try{ fetch(SUPA+'/rest/v1/rpc/hw_paper40_leave',{method:'POST',headers:H,body:JSON.stringify({p_code:CODE,p_kind:kind}),keepalive:true}).catch(()=>{}); }catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) logLeave('hidden'); });
+window.addEventListener('blur',()=>logLeave('blur'));
+window.addEventListener('pagehide',()=>logLeave('pagehide'));
+
+function paintPaperWM(){
+  const box=$('paperwm'); if(!box) return;
+  if(!box.dataset.done){
+    let h=''; for(let i=0;i<40;i++) h+='<span>Mr. El Sayed El Labban · Mob. 01061415361</span>';
+    box.innerHTML=h; box.dataset.done='1';
+  }
+  box.hidden=false;
+}
+
+function showQuestion(){
+  clearInterval(tick);
+  const q=qs[idx]; if(!q) return;
+  locked=false;
+  $('qcount').textContent='سؤال '+(idx+1)+' من '+qs.length;
+  $('progFill').style.width=Math.round((idx)/qs.length*100)+'%';
+  const sec0=(EXAM.sections||[]).find(s=>s.id===q.sec);
+  $('seclabel').textContent=sec0?sec0.label:'';
+  $('qnum').textContent=(idx+1)+'.';
+  $('prompt').textContent=q.prompt;
+  const box=$('opts'); box.innerHTML='';
+  (q.opts||[]).forEach((o,oi)=>{
+    const d=document.createElement('div');
+    d.className='opt'; d.setAttribute('data-i',oi);
+    d.innerHTML='<span class="k">'+String.fromCharCode(97+oi)+'</span><span>'+esc(o)+'</span>';
+    d.addEventListener('click',()=>pick(d,oi));
+    box.appendChild(d);
+  });
+  startQTimer();
+}
+
+function startQTimer(){
+  const end=Date.now()+QSECS*1000;
+  const paint=()=>{
+    const left=(end-Date.now())/1000;
+    $('timer').textContent=fmt(left);
+    if(left<=10) $('timer').classList.add('low'); else $('timer').classList.remove('low');
+    if(left<=0){ clearInterval(tick); advance(); }
+  };
+  paint(); tick=setInterval(paint,400);
+}
+
+async function pick(el,i){
+  if(locked||finished) return;
+  locked=true;
+  clearInterval(tick);
+  answers[qs[idx].id]=i;
+  el.classList.add('sel');
+  [...$('opts').querySelectorAll('.opt')].forEach(o=>o.classList.add('locked'));
+  try{ await rpc('hw_paper40_answer',{p_code:CODE,p_qid:qs[idx].id,p_choice:i}); }catch(e){}
+  setTimeout(advance,350);
+}
+
+function advance(){
+  if(finished) return;
+  clearInterval(tick);
+  idx++;
+  if(idx>=qs.length){ doSubmit(true); return; }
+  showQuestion();
+}
+
+async function doSubmit(auto){
+  if(finished) return;
+  finished=true; clearInterval(tick);
+  $('examMsg').textContent='بنصحح…'; $('examMsg').className='status';
+  try{
+    const r=await rpc('hw_paper40_submit',{p_code:CODE,p_answers:answers});
+    if(!r||!r.ok) throw new Error((r&&r.error)||'');
+    showResult(r);
+  }catch(e){
+    finished=false;
+    $('examMsg').textContent='مشكلة في التسليم: '+e.message; $('examMsg').className='status err';
+  }
+}
+
+function showResult(r){
+  $('examCard').hidden=true; $('resCard').hidden=false;
+  const name=r.name||NAME, first=firstWord(name), pct=Number(r.percent||0);
+  let msg='';
+  if(pct>=90) msg='ممتاز يا '+first+'! مستوى عالي جدًا. كمّل كده.';
+  else if(pct>=75) msg='برافو يا '+first+'! نتيجة حلوة، وفاضل شوية مراجعة.';
+  else if(pct>=60) msg='كويس يا '+first+'. راجع الأسئلة اللي غلطت فيها.';
+  else if(pct>=40) msg='يا '+first+'، البداية كويسة بس محتاج مراجعة جدية للكلمات والقواعد.';
+  else msg='متزعلش يا '+first+'. راجع الدرس تاني وجرب المحاولة التانية للتدريب.';
+  $('resHello').textContent='أهلاً '+name;
+  $('resStars').textContent='★'.repeat(Number(r.stars||1))+'☆'.repeat(5-Number(r.stars||1));
+  $('resScore').textContent=r.score;
+  $('resTotal').textContent=r.total;
+  $('resMsg').textContent=msg;
+  $('resName').textContent=name;
+  $('resClass').textContent=r.class_name||KLASS;
+  $('resAttempt').textContent='رقم '+r.attempt_no+(Number(r.attempt_no)===1?' (المحاولة اللي بتتحسب)':' (للتدريب — الأولى هي اللي بتتحسب)');
+  $('resObj').textContent=r.score+' من '+r.total;
+  $('resLeave').textContent=(r.leave_count==null?leaveCount:r.leave_count)+' مرة';
+  $('resCode').textContent=r.code||CODE;
+  try{ localStorage.setItem(LSK,JSON.stringify({code:r.code||CODE,at:new Date().toISOString(),name:name})); }catch(e){}
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+$('startBtn').addEventListener('click',async()=>{
+  const name=$('name').value.trim(), klass=$('klass').value.trim(), phone=normPhone($('phone').value);
+  const msg=$('introMsg'), btn=$('startBtn');
+  if(!nameOk(name)){ msg.textContent='الاسم لازم يكون ثلاثي: الاسم واسم الأب واسم الجد، كل كلمة حرفين أو أكتر (عربي أو إنجليزي).'; msg.className='status err'; $('name').focus(); return; }
+  if(klass.replace(/\s+/g,'').length<2){ msg.textContent='اكتب صفك (مثال: الصف الثالث الإعدادي).'; msg.className='status err'; $('klass').focus(); return; }
+  if(!phone){ msg.textContent='رقم الموبايل لازم يكون ١١ رقم ويبدأ بـ 010 أو 011 أو 012 أو 015 (المسافات والشرطات مقبولة).'; msg.className='status err'; $('phone').focus(); return; }
+  btn.disabled=true; msg.textContent='بنجهّز الامتحان…'; msg.className='status';
+  try{
+    const r=await rpc('hw_paper40_start',{p_name:name,p_class:klass,p_phone:phone});
+    if(!r||!r.ok) throw new Error((r&&r.error)||'');
+    CODE=r.code; NAME=r.name; KLASS=r.class_name; ATTEMPT=r.attempt_no; EXAM=r.exam;
+    qs=(EXAM&&EXAM.questions)||[];
+    if(!qs.length) throw new Error('noexam');
+    idx=0; answers={}; finished=false; locked=false; leaveCount=0;
+    deadline=new Date(r.deadline).getTime()||0;
+    $('introCard').hidden=true; $('examCard').hidden=false; paintPaperWM();
+    showQuestion();
+  }catch(e){
+    btn.disabled=false;
+    msg.textContent='مش قادر أبدأ: '+e.message; msg.className='status err';
+  }
+});
+
+$('findBtn').addEventListener('click',async()=>{
+  const c=$('findCode').value.trim(), out=$('findOut');
+  if(!c){ out.innerHTML=''; return; }
+  out.innerHTML='<p class="muted">بنحمّل…</p>';
+  try{
+    const r=await rpc('hw_paper40_get',{p_code:c});
+    if(!r||!r.ok){ out.innerHTML='<p class="status err">مفيش محاولة بالكود ده.</p>'; return; }
+    let h='<div class="rows"><div><span>الاسم</span><b>'+esc(r.name)+'</b></div>'
+      +'<div><span>الصف</span><b>'+esc(r.class_name)+'</b></div>'
+      +'<div><span>المحاولة</span><b>'+esc(r.attempt_no)+'</b></div>'
+      +'<div><span>الدرجة</span><b>'+(r.score==null?'—':esc(r.score))+' من '+esc(r.total)+'</b></div>'
+      +'<div><span>الاعتماد</span><b>'+(r.approved?'معتمدة':'مستنية اعتماد المدرس')+'</b></div>'
+      +'<div><span>مرات الخروج</span><b>'+esc(r.leave_count)+'</b></div></div>';
+    out.innerHTML=h;
+  }catch(e){ out.innerHTML='<p class="status err">مشكلة: '+esc(e.message)+'</p>'; }
+});
+
+(function boot(){
+  const q=new URLSearchParams(location.search).get('code');
+  if(q){ $('findCode').value=q; $('findBtn').click(); }
+  try{
+    const last=JSON.parse(localStorage.getItem(LSK)||'null');
+    if(last&&last.code&&!q){ $('findCode').value=last.code; }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
