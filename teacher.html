@@ -165,7 +165,7 @@
 
     <div class="card">
       <div class="hdr">
-        <div><b>امتحان الكلمات واللغة (٥٠ سؤال)</b> <span class="muted">٥٠ سؤال · ٥٠ درجة · ٢٥ دقيقة</span> <span class="muted" id="p40Counts"></span></div>
+        <div><b>امتحان الكلمات واللغة (٥٠ سؤال)</b> <span class="muted">٥٠ درجة · ٢٥ دقيقة · ٣٠ ثانية للسؤال</span> <span class="muted" id="p40Counts"></span></div>
         <div class="row" style="flex:0 0 auto"><button class="ghost" id="refreshP40">تحديث</button></div>
       </div>
       <p class="status" id="p40Status"></p>
@@ -643,8 +643,8 @@ function p40Card(a){
     '<div class="p40head"><div class="p40name">'+esc(a.name)+'</div>'+markHtml+'</div>'
     +'<div class="p40meta">'+esc(a.class_name)
       +' · موبايل <b dir="ltr">'+esc(a.phone||'—')+'</b>'
-      +' · محاولة '+esc(a.attempt_no)
-      +' · خرج من الصفحة <b class="'+(Number(a.leave_count)>0?'leavebad':'')+'">'+esc(a.leave_count)+'</b> مرة'
+      +' · محاولة '+arNum(a.attempt_no)
+      +' · خرج من الصفحة <b class="'+(Number(a.leave_count)>0?'leavebad':'')+'">'+arNum(a.leave_count)+'</b> مرة'
       +' · كود <b dir="ltr">'+esc(a.code)+'</b>'
       +' · '+arTime(a.finished_at||a.started_at)+'</div>'
     +'<div class="p40acts"><span class="chip '+chipClass+'">'+chipText+'</span>'
