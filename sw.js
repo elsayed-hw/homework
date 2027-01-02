@@ -1,10 +1,11 @@
-const CACHE = 'ehw-v3';
+const CACHE = 'ehw-v4';
 const SHELL = [
   './',
   './index.html',
   './exam.html',
   './exam2.html',
   './paper40.html',
+  './teacher.html',
   './exams.html',
   './series.html',
   './icon-192.png',
@@ -40,7 +41,7 @@ function timedFetch(req, ms) {
   return new Promise(resolve => {
     let done = false;
     const t = setTimeout(() => { if (!done) { done = true; resolve(null); } }, ms);
-    fetch(req).then(r => { if (!done) { done = true; clearTimeout(t); resolve(r); } })
+    fetch(req, { cache: 'reload' }).then(r => { if (!done) { done = true; clearTimeout(t); resolve(r); } })
               .catch(() => { if (!done) { done = true; clearTimeout(t); resolve(null); } });
   });
 }
