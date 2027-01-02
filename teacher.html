@@ -49,6 +49,17 @@
   .examrow{border:1px solid var(--line);border-radius:12px;padding:11px;margin-bottom:10px;background:#fbfcfe}
   .examrow .leave{font-weight:800;color:#8a4b00}
   .examrow .leave.bad{color:var(--warn)}
+  .p40head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .p40name{font-size:19px;font-weight:800;color:#22102F;line-height:1.4}
+  .p40mark{font-size:23px;font-weight:900;color:#3D105E;background:#EEE5FA;border:1px solid #DCCBF2;border-radius:14px;padding:5px 14px;white-space:nowrap;line-height:1.3}
+  .p40mark small{font-size:14px;font-weight:800;color:#5B2382}
+  .p40mark.none{color:#8b8798;background:#f1eff5;border-color:#e4e0ea}
+  .p40mark.none small{color:#8b8798}
+  .p40meta{font-size:13px;color:var(--muted);margin-top:7px;line-height:1.75}
+  .p40meta b{color:#3D105E}
+  .p40meta b.leavebad{color:var(--warn)}
+  .p40acts{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+  .p40acts .status{margin:0}
   .rev{border-top:1px dashed var(--line);padding:8px 0}
   .rev .q{font-size:13.5px;direction:ltr;text-align:left;color:#33405c;white-space:pre-wrap}
   .rev .a{font-size:14px;direction:ltr;text-align:left;font-weight:700;margin-top:3px;white-space:pre-wrap}
@@ -178,6 +189,7 @@ function rpc(name,body){
     .then(async r=>{const t=await r.text(); if(!r.ok) throw new Error(t||('HTTP '+r.status)); return t?JSON.parse(t):null;});
 }
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function arNum(v){return String(v==null?'':v).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);}
 function arTime(iso){try{return new Date(iso).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'});}catch(e){return iso;}}
 function photoUrl(token,i){return SUPA+'/storage/v1/object/public/hw/'+token+'/'+i+'.jpg';}
 
@@ -623,16 +635,22 @@ function p40Card(a){
     revHtml+='<div class="rev"><div class="q">'+esc(it.q)+'</div>'
       +'<div class="a '+((it.ok)?'ok':'no')+'">'+(it.chosen?esc(it.chosen):'—')+' '+((it.ok)?'✓':'✗')+'</div></div>';
   });
+  const total=a.total==null?50:a.total;
+  const markHtml = (a.score==null)
+    ? '<div class="p40mark none">— <small>من '+arNum(total)+'</small></div>'
+    : '<div class="p40mark">'+arNum(a.score)+' <small>من '+arNum(total)+'</small></div>';
   d.innerHTML=
-    '<div class="subhead"><div><div class="who">'+esc(a.name)+'</div>'
-    +'<div class="meta">'+esc(a.class_name)+' · محاولة '+esc(a.attempt_no)+' · كود <b dir="ltr">'+esc(a.code)+'</b> · موبايل <b dir="ltr">'+esc(a.phone||'—')+'</b> · '+arTime(a.finished_at||a.started_at)+'</div></div>'
-    +'<div><span class="chip '+chipClass+'">'+chipText+'</span></div></div>'
-    +'<div class="row" style="margin-top:8px;font-size:14px">'
-    +'<div>الدرجة: <b>'+esc(a.score==null?'—':a.score)+' / '+esc(a.total==null?'40':a.total)+'</b></div>'
-    +'<div class="leave '+(Number(a.leave_count)>0?'bad':'')+'">خرج من الصفحة: <b>'+esc(a.leave_count)+'</b> مرة</div>'
-    +'</div>'
-    +(rev.length?'<details style="margin-top:6px"><summary>إجابات الطالب ('+rev.length+')</summary>'+revHtml+'</details>':'')
-    +(st==='submitted'?'<button class="primary" data-act="appr" style="margin-top:8px">اعتماد الدرجة</button><p class="status" data-role="msg"></p>':'');
+    '<div class="p40head"><div class="p40name">'+esc(a.name)+'</div>'+markHtml+'</div>'
+    +'<div class="p40meta">'+esc(a.class_name)
+      +' · موبايل <b dir="ltr">'+esc(a.phone||'—')+'</b>'
+      +' · محاولة '+esc(a.attempt_no)
+      +' · خرج من الصفحة <b class="'+(Number(a.leave_count)>0?'leavebad':'')+'">'+esc(a.leave_count)+'</b> مرة'
+      +' · كود <b dir="ltr">'+esc(a.code)+'</b>'
+      +' · '+arTime(a.finished_at||a.started_at)+'</div>'
+    +'<div class="p40acts"><span class="chip '+chipClass+'">'+chipText+'</span>'
+      +(st==='submitted'?'<button class="primary" data-act="appr">اعتماد الدرجة</button>':'')
+      +'<span class="status" data-role="msg"></span></div>'
+    +(rev.length?'<details style="margin-top:6px"><summary>إجابات الطالب ('+rev.length+')</summary>'+revHtml+'</details>':'');
   const b=d.querySelector('[data-act=appr]');
   if(b) b.addEventListener('click',async()=>{
     const msg=d.querySelector('[data-role=msg]');
